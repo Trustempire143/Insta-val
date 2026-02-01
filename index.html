@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Valentine | @easy_easy52</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #000;
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Instagram Logo Header - Fixed but not covering */
+        .instagram-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            height: 70px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .instagram-logo {
+            font-size: 28px;
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .valentine-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 1px;
+        }
+        
+        /* Main Content - Pushed down below header */
+        .main-content {
+            max-width: 600px;
+            width: 90%;
+            margin: 100px auto 50px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        /* Background Effects */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(225, 48, 108, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(64, 93, 230, 0.15) 0%, transparent 50%);
+            z-index: -2;
+        }
+        
+        /* Profile Section */
+        .profile-section {
+            margin-bottom: 40px;
+        }
+        
+        .profile-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #e1306c;
+        }
+        
+        .username {
+            font-size: 24px;
+            color: #e1306c;
+            margin-bottom: 5px;
+        }
+        
+        .bio {
+            font-size: 16px;
+            color: #aaa;
+            line-height: 1.4;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        
+        .bio-highlight {
+            color: #e1306c;
+            font-weight: 600;
+        }
+        
+        /* Heart Animation */
+        .heart-container {
+            margin: 40px 0;
+        }
+        
+        .animated-heart {
+            font-size: 100px;
+            color: #e1306c;
+            animation: heartbeat 1.2s infinite;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px rgba(225, 48, 108, 0.5));
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .animated-heart:hover {
+            transform: scale(1.1);
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        
+        /* Question */
+        .question-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid rgba(225, 48, 108, 0.2);
+        }
+        
+        .question {
+            font-size: 28px;
+            font-weight: 300;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+        
+        .question-username {
+            font-size: 18px;
+            color: #e1306c;
+            margin-top: 10px;
+        }
+        
+        /* Response Buttons */
+        .response-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 40px 0;
+        }
+        
+        .response-btn {
+            padding: 20px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .response-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .yes-btn {
+            background: linear-gradient(135deg, #e1306c, #c13584);
+            color: white;
+        }
+        
+        .think-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Instagram DM Panel */
+        .dm-panel {
+            background: rgba(20, 20, 30, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            display: none;
+            border: 1px solid rgba(64, 93, 230, 0.3);
+            animation: slideUp 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .dm-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #405de6, #833ab4, #e1306c);
+        }
+        
+        .dm-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .dm-header i {
+            font-size: 24px;
+            color: #405de6;
+        }
+        
+        .message-preview {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #e1306c;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            white-space: pre-line;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .action-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .instagram-btn {
+            background: linear-gradient(135deg, #405de6, #833ab4);
+            color: white;
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .instructions {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        /* Floating Hearts */
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.2;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            background: rgba(20, 20, 30, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 20px;
+            display: none;
+            align-items: center;
+            gap: 15px;
+            z-index: 2000;
+            animation: slideIn 0.5s ease;
+            border-left: 5px solid #e1306c;
+            max-width: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .notification i {
+            font-size: 28px;
+            color: #e1306c;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .instagram-header {
+                padding: 12px 15px;
+                height: 60px;
+            }
+            
+            .main-content {
+                margin: 80px auto 40px;
+                padding: 15px;
+            }
+            
+            .question {
+                font-size: 24px;
+            }
+            
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .notification {
+                top: 70px;
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+            
+            .response-btn {
+                padding: 18px 25px;
+                font-size: 16px;
+            }
+        }
+        
+        /* Scrollable content area */
+        .scroll-container {
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            padding-bottom: 20px;
+        }
+        
+        /* Make sure everything is visible */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Instagram Valentine Logo Header -->
+    <header class="instagram-header">
+        <div class="logo-container">
+            <div class="instagram-logo">
+                <i class="fab fa-instagram"></i>
+            </div>
+            <div class="valentine-text">Valentine</div>
+        </div>
+    </header>
+    
+    <!-- Background -->
+    <div class="gradient-bg"></div>
+    
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <!-- Main Content - Now properly spaced -->
+    <div class="main-content">
+        <!-- Profile -->
+        <div class="profile-section">
+            <div class="profile-circle">E</div>
+            <div class="username">@easy_easy52</div>
+            <div class="bio">
+                <span class="bio-highlight">Built different.</span> Part chaos, part storm. Calm on the surface.
+            </div>
+        </div>
+        
+        <!-- Heart -->
+        <div class="heart-container">
+            <div class="animated-heart" onclick="pulseHeart()">
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+        
+        <!-- Question -->
+        <div class="question-box">
+            <div class="question">Will you be my Valentine?</div>
+            <div class="question-username">@easy_easy52 wants to know...</div>
+        </div>
+        
+        <!-- Response Buttons -->
+        <div class="response-buttons">
+            <button class="response-btn yes-btn" onclick="respond('yes')">
+                <i class="fas fa-heart-circle-check"></i> YES, ABSOLUTELY!
+            </button>
+            <button class="response-btn think-btn" onclick="respond('think')">
+                <i class="fas fa-question-circle"></i> I NEED TO THINK
+            </button>
+        </div>
+        
+        <!-- Instagram DM Panel -->
+        <div class="dm-panel" id="dmPanel">
+            <div class="dm-header">
+                <i class="fab fa-instagram"></i>
+                <h3>Send to @easy_easy52</h3>
+            </div>
+            
+            <div class="message-preview" id="messagePreview">
+                Your response message will appear here...
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn instagram-btn" onclick="openInstagram()">
+                    <i class="fab fa-instagram"></i> Open Instagram
+                </button>
+                <button class="action-btn copy-btn" onclick="copyMessage()">
+                    <i class="far fa-copy"></i> Copy Message
+                </button>
+            </div>
+            
+            <div class="instructions">
+                <strong><i class="fas fa-info-circle"></i> How to send:</strong><br>
+                1. Copy the message above<br>
+                2. Open Instagram app<br>
+                3. Go to Direct Messages<br>
+                4. Search for <strong>@easy_easy52</strong><br>
+                5. Paste and send the message
+            </div>
+        </div>
+        
+        <!-- Extra space at bottom for mobile -->
+        <div style="height: 100px;"></div>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-heart"></i>
+        <div>
+            <strong id="notificationTitle">Instagram Valentine</strong>
+            <div id="notificationMessage">Something special is happening...</div>
+        </div>
+    </div>
+    
+    <script>
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const hearts = ['❤️', '💖', '💕', '💗', '💓', '💘', '💝'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                heart.style.color = Math.random() > 0.5 ? '#e1306c' : '#405de6';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+        
+        createFloatingHearts();
+        
+        // Pulse heart animation
+        function pulseHeart() {
+            const heart = document.querySelector('.animated-heart');
+            heart.style.transform = 'scale(1.3)';
+            heart.style.color = '#ff4081';
+            
+            // Create ripple
+            const ripple = document.createElement('div');
+            ripple.style.position = 'absolute';
+            ripple.style.top = '50%';
+            ripple.style.left = '50%';
+            ripple.style.width = '0';
+            ripple.style.height = '0';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'radial-gradient(circle, rgba(225,48,108,0.4) 0%, transparent 70%)';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.zIndex = '-1';
+            ripple.style.animation = 'ripple 1s forwards';
+            
+            document.querySelector('.heart-container').appendChild(ripple);
+            
+            setTimeout(() => {
+                heart.style.transform = 'scale(1)';
+                heart.style.color = '#e1306c';
+                ripple.remove();
+            }, 300);
+            
+            showNotification('❤️ Heart pulsed!', '#e1306c');
+        }
+        
+        // Add ripple animation
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            @keyframes ripple {
+                0% { width: 0; height: 0; opacity: 1; }
+                100% { width: 200px; height: 200px; opacity: 0; }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+        
+        // Response handling
+        let currentResponse = null;
+        
+        function respond(answer) {
+            currentResponse = {
+                answer: answer,
+                id: 'IG-VAL-' + Date.now().toString(36).toUpperCase(),
+                timestamp: new Date().toISOString(),
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+            
+            // Generate Instagram-style message
+            let message, title, color;
+            
+            if (answer === 'yes') {
+                message = `💌 INSTAGRAM VALENTINE RESPONSE 💌\n\n` +
+                         `✅ RESPONSE: YES, ABSOLUTELY!\n` +
+                         `✨ FROM: @easy_easy52\n` +
+                         `🎭 MOOD: Chaos meets its match\n` +
+                         `⚡ ENERGY: Storm accepted\n` +
+                         `🆔 RESPONSE ID: ${currentResponse.id}\n` +
+                         `⏰ TIME: ${currentResponse.time}\n\n` +
+                         `"Built different. Part chaos, part storm.\n` +
+                         `Calm on the surface, excited underneath."\n\n` +
+                         `#InstagramValentine #EasyEasy52 #ChaosAndStorm`;
+                title = '❤️ YES Response!';
+                color = '#e1306c';
+                
+                // Celebration
+                celebrateYes();
+            } else {
+                message = `💌 INSTAGRAM VALENTINE RESPONSE 💌\n\n` +
+                         `🤔 RESPONSE: I need to think about it\n` +
+                         `🌀 FROM: @easy_easy52\n` +
+                         `🎭 MOOD: Storm needs to settle\n` +
+                         `⚡ ENERGY: Chaos calculating\n` +
+                         `🆔 RESPONSE ID: ${currentResponse.id}\n` +
+                         `⏰ TIME: ${currentResponse.time}\n\n` +
+                         `"The storm within needs a moment...\n` +
+                         `Calm on the surface, thinking underneath."\n\n` +
+                         `#InstagramValentine #EasyEasy52 #Thinking`;
+                title = '🤔 Thinking Response';
+                color = '#405de6';
+            }
+            
+            // Update message preview
+            document.getElementById('messagePreview').textContent = message;
+            
+            // Show DM panel
+            const panel = document.getElementById('dmPanel');
+            panel.style.display = 'block';
+            
+            // Scroll to the panel smoothly
+            setTimeout(() => {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+            
+            showNotification(title, color);
+            
+            // Disable response buttons
+            document.querySelectorAll('.response-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = '0.7';
+                btn.style.cursor = 'not-allowed';
+            });
+        }
+        
+        // Celebrate YES response
+        function celebrateYes() {
+            // Add more floating hearts
+            const container = document.getElementById('floatingHearts');
+            const hearts = ['❤️', '💖', '💕', '💗', '💓'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.color = Math.random() > 0.5 ? '#e1306c' : '#ff4081';
+                    heart.style.zIndex = '1000';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                    heart.style.filter = 'drop-shadow(0 0 10px currentColor)';
+                    
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+            
+            // Add falling animation
+            const fallStyle = document.createElement('style');
+            fallStyle.textContent = `
+                @keyframes fall {
+                    0% {
+                        transform: translateY(0) rotate(0deg);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: translateY(-100vh) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(fallStyle);
+        }
+        
+        // Open Instagram
+        function openInstagram() {
+            // Instagram direct message URL
+            window.open('https://www.instagram.com/direct/new/', '_blank');
+            showNotification('📱 Opening Instagram...', '#833ab4', 3000);
+        }
+        
+        // Copy message to clipboard
+        function copyMessage() {
+            if (!currentResponse) return;
+            
+            const message = document.getElementById('messagePreview').textContent;
+            
+            navigator.clipboard.writeText(message).then(() => {
+                showNotification('📋 Copied to clipboard!', '#25D366', 3000);
+                
+                // Visual feedback
+                const copyBtn = document.querySelector('.copy-btn');
+                const originalHTML = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                copyBtn.style.background = '#25D366';
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalHTML;
+                    copyBtn.style.background = '';
+                }, 2000);
+            });
+        }
+        
+        // Show notification
+        function showNotification(message, color = '#e1306c', duration = 3000) {
+            const notification = document.getElementById('notification');
+            const title = document.getElementById('notificationTitle');
+            const msg = document.getElementById('notificationMessage');
+            
+            // Set appropriate title
+            if (color === '#e1306c') {
+                title.textContent = 'Valentine Alert';
+                notification.querySelector('i').className = 'fas fa-heart';
+            } else if (color === '#405de6') {
+                title.textContent = 'Thinking...';
+                notification.querySelector('i').className = 'fas fa-question';
+            } else if (color === '#25D366') {
+                title.textContent = 'Success!';
+                notification.querySelector('i').className = 'fas fa-check';
+            } else {
+                title.textContent = 'Instagram Valentine';
+                notification.querySelector('i').className = 'fab fa-instagram';
+            }
+            
+            msg.textContent = message;
+            notification.style.borderLeftColor = color;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, duration);
+        }
+        
+        // Auto-scroll to response panel if it exists
+        window.addEventListener('load', function() {
+            // If there's a response panel already shown (on page refresh)
+            const panel = document.getElementById('dmPanel');
+            if (panel.style.display === 'block') {
+                setTimeout(() => {
+                    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 500);
+            }
+        });
+        
+        // Random heart color change
+        setInterval(() => {
+            if (Math.random() > 0.8) {
+                const heart = document.querySelector('.animated-heart');
+                const colors = ['#e1306c', '#405de6', '#833ab4', '#ff4081'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.color = randomColor;
+                
+                setTimeout(() => {
+                    heart.style.color = '#e1306c';
+                }, 1000);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
